@@ -1,0 +1,30 @@
+---
+# tasks file for roles/nginx_role
+- name: install nginx
+  apt:
+      name: nginx
+      state: present
+      update_cache: yes
+
+- name: Deploy nginx conf from template
+  template:
+      src: nginx.conf.j2
+      dest: /etc/nginx/sites-available/myportfolio
+      owner: root
+      group: root
+      mode: '0644'
+  notify: restart nginx
+- name: enable nginx site
+  file:
+      src: /etc/nginx/sites-available/myportfolio
+      dest: /etc/nginx/sites-enabled/myportfolio
+      state: link
+  notify: restart nginx
+
+- name: Copy the page
+  copy:
+      src: page1.html
+      dest: /var/www/html/{{ my_index }}
+      owner: root
+      group: root
+      mode: '0644'

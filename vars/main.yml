@@ -1,0 +1,8 @@
+---
+# vars file for roles/nginx_role
+port: 80
+server_name: example.com
+my_index: page1.html
+allowed_ips:
+        - 192.168.1.1
+        - 10.0.0.0/24
